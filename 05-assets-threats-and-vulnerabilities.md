@@ -46,7 +46,7 @@ My notes on how to protect what matters to an organization: what to protect (ass
 
 ---
 
-## Section 1: Asset security basics
+# Section 1: Asset security basics
 
 ### 1.1 Assets, threats and vulnerabilities
 
@@ -154,7 +154,7 @@ CISA's simple way to start: build a current profile, run a risk assessment, rank
 
 ---
 
-## Section 2: Protecting assets
+# Section 2: Protecting assets
 
 ### 2.1 Security control types
 
@@ -341,7 +341,7 @@ A **session** is the set of requests and responses for one user visit. When it s
 
 ---
 
-## Section 3: Vulnerabilities in systems
+# Section 3: Vulnerabilities in systems
 
 ### 3.1 Vulnerability management
 
@@ -533,7 +533,7 @@ Defenses: salted hashing, MFA, CAPTCHA, account lockout after failed attempts, a
 
 ---
 
-## Section 4: Threats to assets
+# Section 4: Threats to assets
 
 ### 4.1 Social engineering and phishing
 
