@@ -2,24 +2,30 @@
 
 Notes on security domains, risk, frameworks, controls, audits, SIEM tools and incident response playbooks.
 
-## Contents
+## Table of contents
 
-1. [Security domains (CISSP)](#1-security-domains-cissp)
-2. [Threats, risks and vulnerabilities](#2-threats-risks-and-vulnerabilities)
-3. [Risk management and the NIST RMF](#3-risk-management-and-the-nist-rmf)
-4. [Security frameworks and controls](#4-security-frameworks-and-controls)
-5. [The CIA triad, authentication and authorization](#5-the-cia-triad-authentication-and-authorization)
-6. [NIST Cybersecurity Framework (CSF)](#6-nist-cybersecurity-framework-csf)
-7. [OWASP security principles](#7-owasp-security-principles)
-8. [Security audits](#8-security-audits)
-9. [Logs and SIEM tools](#9-logs-and-siem-tools)
-10. [Playbooks and incident response](#10-playbooks-and-incident-response)
-11. [One view: frameworks, controls and tools](#11-one-view-frameworks-controls-and-tools)
-12. [Glossary](#12-glossary)
+- [Section 1: Security domains and risk](#section-1-security-domains-and-risk)
+  - [1.1 Security domains (CISSP)](#11-security-domains-cissp)
+  - [1.2 Threats, risks and vulnerabilities](#12-threats-risks-and-vulnerabilities)
+  - [1.3 Risk management and the NIST RMF](#13-risk-management-and-the-nist-rmf)
+- [Section 2: Security frameworks and controls](#section-2-security-frameworks-and-controls)
+  - [2.1 Security frameworks and controls](#21-security-frameworks-and-controls)
+  - [2.2 The CIA triad, authentication and authorization](#22-the-cia-triad-authentication-and-authorization)
+  - [2.3 NIST Cybersecurity Framework (CSF)](#23-nist-cybersecurity-framework-csf)
+  - [2.4 OWASP security principles](#24-owasp-security-principles)
+  - [2.5 Security audits](#25-security-audits)
+- [Section 3: Logs and SIEM tools](#section-3-logs-and-siem-tools)
+  - [3.1 Logs and SIEM tools](#31-logs-and-siem-tools)
+- [Section 4: Playbooks and incident response](#section-4-playbooks-and-incident-response)
+  - [4.1 Playbooks and incident response](#41-playbooks-and-incident-response)
+- [One view: frameworks, controls and tools](#one-view-frameworks-controls-and-tools)
+- [Glossary](#glossary)
 
 ---
 
-## 1. Security domains (CISSP)
+# Section 1: Security domains and risk
+
+### 1.1 Security domains (CISSP)
 
 The CISSP (Certified Information Systems Security Professional) certification groups security work into eight domains. Teams use them to organize daily work, spot gaps and build their security posture.
 
@@ -48,9 +54,7 @@ The CISSP (Certified Information Systems Security Professional) certification gr
 
 **Information security (InfoSec)** covers the processes used to protect information, such as incident response, vulnerability management, application security, cloud security and infrastructure security.
 
----
-
-## 2. Threats, risks and vulnerabilities
+### 1.2 Threats, risks and vulnerabilities
 
 | Term | Meaning | Example |
 |---|---|---|
@@ -61,13 +65,13 @@ The CISSP (Certified Information Systems Security Professional) certification gr
 
 A risk exists only when **both a threat and a vulnerability** are present. In practice, risk is usually measured as **likelihood × impact**.
 
-### Types of threats
+#### Types of threats
 
 - **Insider threat** — staff or vendors misuse their authorized access
 - **Advanced persistent threat (APT)** — an attacker stays inside a system, undetected, for a long time
 - **Ransomware** — data is encrypted and a payment is demanded for the decryption key; negotiations and leaked data often happen on the dark web
 
-### Risk levels of assets
+#### Risk levels of assets
 
 | Level | Description | Example |
 |---|---|---|
@@ -75,7 +79,7 @@ A risk exists only when **both a threat and a vulnerability** are present. In pr
 | Medium | Not public; exposure causes some damage | Early leak of quarterly earnings |
 | High | Protected by law; exposure causes serious damage | PII, sensitive PII, intellectual property |
 
-### Factors that raise the likelihood of a risk
+#### Factors that raise the likelihood of a risk
 
 | Factor | Description |
 |---|---|
@@ -87,7 +91,7 @@ A risk exists only when **both a threat and a vulnerability** are present. In pr
 
 The **OWASP Top 10** lists the most critical web application risks. The 2021 edition added insecure design, software and data integrity failures, and server-side request forgery (SSRF).
 
-### Well-known vulnerabilities
+#### Well-known vulnerabilities
 
 | Vulnerability | Affects | What it allows |
 |---|---|---|
@@ -100,7 +104,7 @@ The **OWASP Top 10** lists the most critical web application risks. The 2021 edi
 
 **Vulnerability management** means continuously finding and fixing weaknesses. A patch only helps once it is applied. Useful sources: the NIST National Vulnerability Database (NVD) and the CISA Known Exploited Vulnerabilities (KEV) catalog.
 
-### The three layers of the web
+#### The three layers of the web
 
 | Layer | Access | Example |
 |---|---|---|
@@ -110,17 +114,15 @@ The **OWASP Top 10** lists the most critical web application risks. The 2021 edi
 
 The deep web is not illegal; it is simply content behind a login.
 
-### Impact of threats
+#### Impact of threats
 
 - **Financial** — downtime, recovery costs, fines for non-compliance
 - **Identity theft** — stolen PII sold on the dark web
 - **Reputation** — customers leave, bad press, legal penalties
 
----
+### 1.3 Risk management and the NIST RMF
 
-## 3. Risk management and the NIST RMF
-
-### Risk management strategies
+#### Risk management strategies
 
 | Strategy | Meaning | Example |
 |---|---|---|
@@ -131,7 +133,7 @@ The deep web is not illegal; it is simply content behind a login.
 
 Risk management frameworks include the **NIST Risk Management Framework (RMF)** and **HITRUST** (healthcare).
 
-### NIST RMF — seven steps
+#### NIST RMF — seven steps
 
 | Step | Meaning | Analyst example |
 |---|---|---|
@@ -145,19 +147,21 @@ Risk management frameworks include the **NIST Risk Management Framework (RMF)** 
 
 ---
 
-## 4. Security frameworks and controls
+# Section 2: Security frameworks and controls
+
+### 2.1 Security frameworks and controls
 
 - **Security framework** — guidelines for building plans that reduce risk to data and privacy (*what* to do)
 - **Security control** — a safeguard that reduces a specific risk (*how* to do it)
 
 Frameworks also cover physical security and staff training, since people are often the weakest link.
 
-### Other frameworks
+#### Other frameworks
 
 - **Cyber Threat Framework (CTF)** — created by the U.S. government to give a common language for describing and sharing cyber threat activity
 - **ISO/IEC 27001** — an international standard for an information security management system (ISMS); it offers a set of controls to choose from and organizations can be certified against it
 
-### Control categories
+#### Control categories
 
 | Category | Description | Examples |
 |---|---|---|
@@ -165,7 +169,7 @@ Frameworks also cover physical security and staff training, since people are oft
 | Technical | Hardware and software | Firewall, IDS/IPS, antivirus, encryption, backups, MFA |
 | Physical | Limits physical access | Locks, CCTV, badge readers, guards |
 
-### Control types
+#### Control types
 
 | Type | Purpose | Examples |
 |---|---|---|
@@ -191,9 +195,7 @@ Used together, these controls create **defense in depth**.
 | Lighting, alarm signage, time-controlled safe | Physical | Deterrent |
 | Fire detection and suppression | Physical | Detective and preventive |
 
----
-
-## 5. The CIA triad, authentication and authorization
+### 2.2 The CIA triad, authentication and authorization
 
 | Element | Meaning | Example |
 |---|---|---|
@@ -209,9 +211,7 @@ Used together, these controls create **defense in depth**.
 
 Authentication comes first (who are you?), authorization second (what can you do?).
 
----
-
-## 6. NIST Cybersecurity Framework (CSF)
+### 2.3 NIST Cybersecurity Framework (CSF)
 
 A voluntary framework of standards, guidelines and best practices for managing cybersecurity risk, used by organizations of all types worldwide. Version 2.0 has six functions, with **Govern** at the center, and puts more weight on supply chain risk.
 
@@ -230,9 +230,7 @@ A voluntary framework of standards, guidelines and best practices for managing c
 
 **CSF vs RMF:** the CSF lists *functions* (what a security program does); the RMF lists *steps* (the order for managing risk). "Detect" is a CSF function; "Monitor" is an RMF step.
 
----
-
-## 7. OWASP security principles
+### 2.4 OWASP security principles
 
 OWASP (Open Worldwide Application Security Project) is a non-profit focused on software security.
 
@@ -252,9 +250,7 @@ OWASP (Open Worldwide Application Security Project) is a non-profit focused on s
 - **Attack surface:** all the weaknesses an attacker could exploit
 - **Attack vector:** the specific path used to get in (for example a phishing email or a weak password)
 
----
-
-## 8. Security audits
+### 2.5 Security audits
 
 A **security audit** reviews an organization's controls, policies and procedures against a set of expectations. Audits can be **internal** (run by a team that may include a compliance officer and security manager) or **external**.
 
@@ -279,7 +275,9 @@ In a controls assessment, each missing control is marked as needing implementati
 
 ---
 
-## 9. Logs and SIEM tools
+# Section 3: Logs and SIEM tools
+
+### 3.1 Logs and SIEM tools
 
 A **log** is a record of events in an organization's systems.
 
@@ -293,7 +291,7 @@ A **SIEM** (security information and event management) tool collects and analyze
 
 **Dashboards** show security data as charts and tables. Example: 500 login attempts on one account in five minutes, from an unusual location and outside working hours. **Metrics** such as response time, availability and failure rate measure application performance.
 
-### Types of SIEM tools
+#### Types of SIEM tools
 
 | Type | Managed by | Best when |
 |---|---|---|
@@ -302,7 +300,7 @@ A **SIEM** (security information and event management) tool collects and analyze
 | Cloud-native | The vendor, built for the cloud | Scalability and flexibility matter |
 | Hybrid | Mix of both | Cloud benefits plus control over sensitive data |
 
-### Common tools
+#### Common tools
 
 | Tool | Type |
 |---|---|
@@ -316,7 +314,7 @@ A **SIEM** (security information and event management) tool collects and analyze
 
 **Where SIEM is heading:** cloud deployment, more data from IoT devices, AI/ML-assisted detection, and automation through **SOAR** (security orchestration, automation and response).
 
-### Open-source vs proprietary tools
+#### Open-source vs proprietary tools
 
 | | Open-source | Proprietary |
 |---|---|---|
@@ -329,7 +327,9 @@ Open-source tools are not less secure by default: public code means issues are f
 
 ---
 
-## 10. Playbooks and incident response
+# Section 4: Playbooks and incident response
+
+### 4.1 Playbooks and incident response
 
 A **playbook** is a manual with predefined, up-to-date steps for an operational task, including which tools to use. It makes sure everyone responds the same way. Playbooks (also called runbooks) are living documents, updated when:
 
@@ -341,7 +341,7 @@ Types include incident response, security alert, team-specific and product-speci
 
 **Incident response** is an organization's quick effort to identify an attack, contain the damage and correct its effects.
 
-### Incident response playbook phases
+#### Incident response playbook phases
 
 | Phase | What happens |
 |---|---|
@@ -356,14 +356,14 @@ NIST's incident response guide (SP 800-61) used to show this in four phases: pre
 
 **Incident and vulnerability response playbooks** are based on the organization's business continuity plan. Following their steps keeps the response legal, timely and safe for forensic evidence.
 
-### Responding to a SIEM alert (malware example)
+#### Responding to a SIEM alert (malware example)
 
 1. **Assess** — confirm the alert is valid using logs and metrics
 2. **Contain** — isolate the infected system
 3. **Eradicate and restore** — remove the malware, rebuild the OS, restore data from a clean backup
 4. **Post-incident** — write a report and notify stakeholders or authorities if required
 
-### SIEM, SOAR and playbooks
+#### SIEM, SOAR and playbooks
 
 | Tool | Role |
 |---|---|
@@ -373,7 +373,7 @@ NIST's incident response guide (SP 800-61) used to show this in four phases: pre
 
 ---
 
-## 11. One view: frameworks, controls and tools
+## One view: frameworks, controls and tools
 
 ```
 Security frameworks (what to do)
@@ -444,7 +444,7 @@ SOC 1/SOC 2 means **System and Organization Controls** reports, not a Security O
 
 ---
 
-## 12. Glossary
+## Glossary
 
 | Term | Definition |
 |---|---|
