@@ -4,45 +4,51 @@ My notes on how to protect what matters to an organization: what to protect (ass
 
 ## Table of contents
 
-1. [Assets, threats and vulnerabilities](#1-assets-threats-and-vulnerabilities)
-2. [Risk](#2-risk)
-3. [Asset management and classification](#3-asset-management-and-classification)
-4. [Data and its three states](#4-data-and-its-three-states)
-5. [Cloud security](#5-cloud-security)
-6. [Security plans: policies, standards and procedures](#6-security-plans-policies-standards-and-procedures)
-7. [Compliance and the NIST CSF](#7-compliance-and-the-nist-csf)
-8. [Security control types](#8-security-control-types)
-9. [Least privilege and account audits](#9-least-privilege-and-account-audits)
-10. [Data lifecycle and data roles](#10-data-lifecycle-and-data-roles)
-11. [Privacy laws, audits and assessments](#11-privacy-laws-audits-and-assessments)
-12. [Encryption basics](#12-encryption-basics)
-13. [Symmetric, asymmetric and PKI](#13-symmetric-asymmetric-and-pki)
-14. [Hashing and salting](#14-hashing-and-salting)
-15. [AAA: authentication, authorization, accounting](#15-aaa-authentication-authorization-accounting)
-16. [Sessions and session hijacking](#16-sessions-and-session-hijacking)
-17. [Identity and access management](#17-identity-and-access-management)
-18. [Vulnerability management](#18-vulnerability-management)
-19. [Defense in depth](#19-defense-in-depth)
-20. [CVE and CVSS](#20-cve-and-cvss)
-21. [Vulnerability assessments and scans](#21-vulnerability-assessments-and-scans)
-22. [Patching and end-of-life software](#22-patching-and-end-of-life-software)
-23. [Penetration testing](#23-penetration-testing)
-24. [OWASP Top 10](#24-owasp-top-10)
-25. [OSINT](#25-osint)
-26. [CI/CD pipeline security](#26-cicd-pipeline-security)
-27. [Attack surface, attack vectors and threat actors](#27-attack-surface-attack-vectors-and-threat-actors)
-28. [Brute force attacks](#28-brute-force-attacks)
-29. [Social engineering and phishing](#29-social-engineering-and-phishing)
-30. [Malware](#30-malware)
-31. [Web-based exploits](#31-web-based-exploits)
-32. [Cross-site scripting (XSS)](#32-cross-site-scripting-xss)
-33. [SQL injection](#33-sql-injection)
-34. [Threat modeling and PASTA](#34-threat-modeling-and-pasta)
-35. [Quick reference](#35-quick-reference)
+- [Section 1: Asset security basics](#section-1-asset-security-basics)
+  - [1.1 Assets, threats and vulnerabilities](#11-assets-threats-and-vulnerabilities)
+  - [1.2 Risk](#12-risk)
+  - [1.3 Asset management and classification](#13-asset-management-and-classification)
+  - [1.4 Data and its three states](#14-data-and-its-three-states)
+  - [1.5 Cloud security](#15-cloud-security)
+  - [1.6 Security plans: policies, standards and procedures](#16-security-plans-policies-standards-and-procedures)
+  - [1.7 Compliance and the NIST CSF](#17-compliance-and-the-nist-csf)
+- [Section 2: Protecting assets](#section-2-protecting-assets)
+  - [2.1 Security control types](#21-security-control-types)
+  - [2.2 Least privilege and account audits](#22-least-privilege-and-account-audits)
+  - [2.3 Data lifecycle and data roles](#23-data-lifecycle-and-data-roles)
+  - [2.4 Privacy laws, audits and assessments](#24-privacy-laws-audits-and-assessments)
+  - [2.5 Encryption basics](#25-encryption-basics)
+  - [2.6 Symmetric, asymmetric and PKI](#26-symmetric-asymmetric-and-pki)
+  - [2.7 Hashing and salting](#27-hashing-and-salting)
+  - [2.8 AAA: authentication, authorization, accounting](#28-aaa-authentication-authorization-accounting)
+  - [2.9 Sessions and session hijacking](#29-sessions-and-session-hijacking)
+  - [2.10 Identity and access management](#210-identity-and-access-management)
+- [Section 3: Vulnerabilities in systems](#section-3-vulnerabilities-in-systems)
+  - [3.1 Vulnerability management](#31-vulnerability-management)
+  - [3.2 Defense in depth](#32-defense-in-depth)
+  - [3.3 CVE and CVSS](#33-cve-and-cvss)
+  - [3.4 Vulnerability assessments and scans](#34-vulnerability-assessments-and-scans)
+  - [3.5 Patching and end-of-life software](#35-patching-and-end-of-life-software)
+  - [3.6 Penetration testing](#36-penetration-testing)
+  - [3.7 OWASP Top 10](#37-owasp-top-10)
+  - [3.8 OSINT](#38-osint)
+  - [3.9 CI/CD pipeline security](#39-cicd-pipeline-security)
+  - [3.10 Attack surface, attack vectors and threat actors](#310-attack-surface-attack-vectors-and-threat-actors)
+  - [3.11 Brute force attacks](#311-brute-force-attacks)
+- [Section 4: Threats to assets](#section-4-threats-to-assets)
+  - [4.1 Social engineering and phishing](#41-social-engineering-and-phishing)
+  - [4.2 Malware](#42-malware)
+  - [4.3 Web-based exploits](#43-web-based-exploits)
+  - [4.4 Cross-site scripting (XSS)](#44-cross-site-scripting-xss)
+  - [4.5 SQL injection](#45-sql-injection)
+  - [4.6 Threat modeling and PASTA](#46-threat-modeling-and-pasta)
+- [Quick reference](#quick-reference)
 
 ---
 
-## 1. Assets, threats and vulnerabilities
+## Section 1: Asset security basics
+
+### 1.1 Assets, threats and vulnerabilities
 
 Every security plan is built on three things:
 
@@ -56,7 +62,7 @@ An easy way to remember it: asset is the **what**, threat is the **why**, vulner
 
 Threats can be **intentional** (a hacker using a misconfigured app) or **unintentional** (an employee holding the door open for a stranger). Vulnerabilities can be **technical** (misconfigured software) or **human** (an employee losing an access card).
 
-## 2. Risk
+### 1.2 Risk
 
 A **risk** is anything that can affect the confidentiality, integrity or availability (CIA) of an asset.
 
@@ -68,7 +74,7 @@ We work out risk to stop costly events, find what to improve, decide which risks
 
 Common risk categories are damage, disclosure and loss of information. They can come from device failure, attacks or human error.
 
-## 3. Asset management and classification
+### 1.3 Asset management and classification
 
 **Asset management** is tracking assets and the risks that affect them. You can only protect what you know you have, so it starts with an **asset inventory** (a list of assets to protect).
 
@@ -94,7 +100,7 @@ To judge an asset you need to know what it is, where it is, who owns it and how 
 
 Government groups often use Confidential as the top level instead. Classification gets hard when the owner is unclear (a work laptop with personal photos) or when one item holds both public and private data (a letter with your name and your address).
 
-## 4. Data and its three states
+### 1.4 Data and its three states
 
 **Data** is information a computer stores, processes or moves. How you protect it depends on where it is and what it is doing.
 
@@ -106,7 +112,7 @@ Government groups often use Confidential as the top level instead. Classificatio
 
 **Information security (InfoSec)** is keeping data in all three states away from unauthorized users. It is wider than cybersecurity because it also covers paper and physical information.
 
-## 5. Cloud security
+### 1.5 Cloud security
 
 Cloud computing is an on-demand, scalable service on shared infrastructure, reached over the internet.
 
@@ -120,7 +126,7 @@ Under the **shared responsibility model**, the provider secures what it runs and
 
 The biggest cloud problem is **misconfiguration**, often from leaving default settings. Monitoring access and meeting rules like HIPAA, PCI DSS and GDPR are also harder in the cloud.
 
-## 6. Security plans: policies, standards and procedures
+### 1.6 Security plans: policies, standards and procedures
 
 Security is about people, processes and technology, and it works best as a shared culture.
 
@@ -132,7 +138,7 @@ Security is about people, processes and technology, and it works best as a share
 
 Current NIST password guidance (SP 800-63B-4) prefers long passwords (at least 15 characters without MFA, 8 with MFA) and does not force complex symbols or regular password changes without a reason.
 
-## 7. Compliance and the NIST CSF
+### 1.7 Compliance and the NIST CSF
 
 **Compliance** is following internal standards and external regulations. **Regulations** are rules set by a government and must be followed. **Frameworks** are resources you choose to use.
 
@@ -146,7 +152,11 @@ The **NIST Cybersecurity Framework (CSF)** is a voluntary framework of standards
 
 CISA's simple way to start: build a current profile, run a risk assessment, rank the gaps, then act on a plan.
 
-## 8. Security control types
+---
+
+## Section 2: Protecting assets
+
+### 2.1 Security control types
 
 **Security controls** are safeguards that lower specific risks before, during and after an event.
 
@@ -160,7 +170,7 @@ Example for a USB found in a parking lot: blocking unknown USB devices is techni
 
 **Information privacy** is protecting data from unauthorized access and sharing. It is about letting people decide how their data is used.
 
-## 9. Least privilege and account audits
+### 2.2 Least privilege and account audits
 
 The **principle of least privilege** means giving users only the access they need for their task, and only for as long as they need it. It limits access to sensitive data, cuts down on mistakes and makes monitoring easier.
 
@@ -179,7 +189,7 @@ The **principle of least privilege** means giving users only the access they nee
 
 **Privilege creep** is when a user collects more access than they need over time, for example after changing teams.
 
-## 10. Data lifecycle and data roles
+### 2.3 Data lifecycle and data roles
 
 The data lifecycle has five stages:
 
@@ -203,7 +213,7 @@ Protected data types:
 | SPII | Sensitive PII, need-to-know only (bank account numbers, login details) |
 | PHI | Health information, covered by HIPAA in the US and GDPR in the EU |
 
-## 11. Privacy laws, audits and assessments
+### 2.4 Privacy laws, audits and assessments
 
 | Rule | What it covers |
 |---|---|
@@ -217,7 +227,7 @@ Protected data types:
 | How often | About once a year | Every 3 to 6 months |
 | Done by | Internal or external teams | Usually internal teams |
 
-## 12. Encryption basics
+### 2.5 Encryption basics
 
 **Cryptography** turns information into a form that unintended readers cannot understand. **Encryption** turns readable **plaintext** into unreadable **ciphertext**, and **decryption** turns it back.
 
@@ -232,7 +242,7 @@ hello -> khoor
 
 It is weak because there are only 26 possible shifts (easy to **brute force**) and it relies on one key. Keys should never be kept in public places and should be shared separately from the data they unlock.
 
-## 13. Symmetric, asymmetric and PKI
+### 2.6 Symmetric, asymmetric and PKI
 
 | | Symmetric | Asymmetric |
 |---|---|---|
@@ -258,7 +268,7 @@ In real web traffic (TLS), asymmetric encryption is used to agree on a key, then
 
 Tools like **OpenSSL** create keys and check certificates. The Heartbleed bug (2014) in old OpenSSL versions is a reminder to keep software updated.
 
-## 14. Hashing and salting
+### 2.7 Hashing and salting
 
 A **hash function** turns any input into a fixed-size value (a hash or digest). It is one-way, so it cannot be decrypted. Changing even one character gives a completely different hash, which makes hashes useful for checking **integrity**.
 
@@ -282,7 +292,7 @@ A **hash collision** is when two different inputs give the same hash.
 
 Passwords should never be stored in plain text. Attackers use **rainbow tables** (lists of pre-computed hashes) to crack unsalted hashes. **Salting** adds random characters to each password before hashing, so two users with the same password get different hashes and rainbow tables stop working. For passwords, use a salted slow hash like bcrypt, scrypt or Argon2.
 
-## 15. AAA: authentication, authorization, accounting
+### 2.8 AAA: authentication, authorization, accounting
 
 **Access controls** manage who can access information and what they can do with it.
 
@@ -315,7 +325,7 @@ Passwords should never be stored in plain text. Attackers use **rainbow tables**
 | DAC (Discretionary) | The data owner | Sharing a Google Drive folder |
 | RBAC (Role-based) | The user's role | Marketing sees analytics, not network settings |
 
-## 16. Sessions and session hijacking
+### 2.9 Sessions and session hijacking
 
 **Accounting** means keeping and reviewing access logs: who logged in, when, and what they used. Reviewing logs is often the first step of an investigation.
 
@@ -323,13 +333,17 @@ A **session** is the set of requests and responses for one user visit. When it s
 
 **Session hijacking** is when an attacker steals a session ID or cookie and acts as the user without needing the password. Defenses include HTTPS everywhere, Secure and HttpOnly cookies, short session timeouts and watching for unusual activity.
 
-## 17. Identity and access management
+### 2.10 Identity and access management
 
 **Identity and access management (IAM)** is the set of processes and tools that manage digital identities. Its goal is the right user, the right resource, at the right time, for the right reason.
 
 **User provisioning** is creating and maintaining a user's identity and access. **Deprovisioning** is removing access when it is no longer needed, for example when a contract ends. Forgetting to deprovision leaves old accounts that attackers can use.
 
-## 18. Vulnerability management
+---
+
+## Section 3: Vulnerabilities in systems
+
+### 3.1 Vulnerability management
 
 An **exploit** is a way of taking advantage of a vulnerability.
 
@@ -344,7 +358,7 @@ An **exploit** is a way of taking advantage of a vulnerability.
 
 A **zero-day** is a flaw that the vendor does not know about yet, so no patch exists when attackers start using it.
 
-## 19. Defense in depth
+### 3.2 Defense in depth
 
 **Defense in depth** uses several layers of security so that if one fails, the next one still protects the asset (like a castle with a moat, walls and towers).
 
@@ -356,7 +370,7 @@ A **zero-day** is a flaw that the vendor does not know about yet, so no patch ex
 | Application | The apps people use | MFA |
 | Data | The sensitive data itself | Asset classification, encryption |
 
-## 20. CVE and CVSS
+### 3.3 CVE and CVSS
 
 A **vulnerability** is a weakness. An **exposure** is a mistake that can be exploited (like leaving a database open to the public).
 
@@ -373,7 +387,7 @@ To get a CVE ID, a flaw must be fixable on its own, be seen as a security risk, 
 | 7.0 to 8.9 | High |
 | 9.0 to 10.0 | Critical, fix right away |
 
-## 21. Vulnerability assessments and scans
+### 3.4 Vulnerability assessments and scans
 
 A **vulnerability assessment** is an internal review of an organization's security. It has four steps:
 
@@ -394,7 +408,7 @@ A **vulnerability scanner** compares systems against known vulnerabilities. It d
 
 Run a **discovery scan** first to see what devices and open ports exist.
 
-## 22. Patching and end-of-life software
+### 3.5 Patching and end-of-life software
 
 A **patch** fixes security flaws in software or an operating system.
 
@@ -407,7 +421,7 @@ CISA recommends automatic updates where possible.
 
 **End-of-life (EOL)** software no longer gets patches and should be replaced. WannaCry (2017) hit computers in over 150 countries even though a patch had been released months earlier.
 
-## 23. Penetration testing
+### 3.6 Penetration testing
 
 A **penetration test** is an authorized, simulated attack that uses real attacker tools to find and prove weaknesses. A vulnerability assessment finds weaknesses; a pen test shows what happens when they are exploited.
 
@@ -425,7 +439,7 @@ A **penetration test** is an authorized, simulated attack that uses real attacke
 
 **Bug bounty** programs pay outside researchers to find and report flaws, for example through HackerOne.
 
-## 24. OWASP Top 10
+### 3.7 OWASP Top 10
 
 **OWASP** (Open Worldwide Application Security Project) publishes the **OWASP Top 10**, a list of the most common web app risks. The CVE list tracks flaws in existing software, while the OWASP Top 10 guides how new software should be built.
 
@@ -444,7 +458,7 @@ A **penetration test** is an authorized, simulated attack that uses real attacke
 
 This is the 2021 list. OWASP has since released a newer version, so check owasp.org for the latest.
 
-## 25. OSINT
+### 3.8 OSINT
 
 **Open-source intelligence (OSINT)** is collecting and analyzing public information to make useful **intelligence**. Information is raw facts; intelligence is what you learn after analyzing them.
 
@@ -455,7 +469,7 @@ This is the 2021 list. OWASP has since released a newer version, so check owasp.
 | OSINT Framework | Directory of OSINT tools |
 | Have I Been Pwned | Check if an email was in a breach |
 
-## 26. CI/CD pipeline security
+### 3.9 CI/CD pipeline security
 
 **CI/CD** automates building, testing and releasing software.
 
@@ -475,7 +489,7 @@ This is the 2021 list. OWASP has since released a newer version, so check owasp.
 
 SAST checks source code, DAST tests the running app, and SCA checks third-party components. Building security into every stage is called **DevSecOps**.
 
-## 27. Attack surface, attack vectors and threat actors
+### 3.10 Attack surface, attack vectors and threat actors
 
 The **attack surface** is every possible weak point an attacker could use. The **physical** surface is people and their devices; the **digital** surface is everything connected online, which the cloud has made much bigger. **Security hardening** shrinks the attack surface.
 
@@ -503,7 +517,7 @@ An **attack vector** is one specific path in, like email, a USB drive or social 
 
 Hackers are grouped by intent: **unauthorized** (malicious, including script kiddies who reuse others' code), **authorized** (ethical hackers, bug bounty hunters) and **semi-authorized** (like hacktivists). An **advanced persistent threat (APT)** stays hidden in a system for a long time, often backed by a nation state.
 
-## 28. Brute force attacks
+### 3.11 Brute force attacks
 
 | Attack | How it works |
 |---|---|
@@ -517,7 +531,11 @@ Common tools: Aircrack-ng, Hashcat, John the Ripper, Ophcrack, THC Hydra.
 
 Defenses: salted hashing, MFA, CAPTCHA, account lockout after failed attempts, and long passwords checked against breached password lists.
 
-## 29. Social engineering and phishing
+---
+
+## Section 4: Threats to assets
+
+### 4.1 Social engineering and phishing
 
 **Social engineering** tricks people into giving away information, access or money. It usually goes through four stages: prepare (research the target), build trust (pretexting), persuade, then disconnect.
 
@@ -540,7 +558,7 @@ Defenses: salted hashing, MFA, CAPTCHA, account lockout after failed attempts, a
 
 A **phishing kit** usually contains malicious attachments, fake forms and fake links. Defenses include training, email filters (blocklists and allowlists), SPF, DKIM and DMARC, and an email security gateway. Teach people to check senders, share less on social media, and be careful with offers that look too good to be true.
 
-## 30. Malware
+### 4.2 Malware
 
 **Malware** is software built to harm devices or networks.
 
@@ -564,7 +582,7 @@ A **dropper** carries the malicious code inside it. A **loader** downloads the m
 
 Paying a ransom does not guarantee you get your data back. Offline backups are the best protection.
 
-## 31. Web-based exploits
+### 4.3 Web-based exploits
 
 **Web-based exploits** take advantage of coding flaws in web apps. The most common type is an **injection attack**, where an attacker puts code into an input field and the app runs it.
 
@@ -583,7 +601,7 @@ Phone number field: only digits, max 10
 | Runs in | The user's browser | The server's database |
 | Goal | Steal cookies and sessions, change the page | Read, change or delete data |
 
-## 32. Cross-site scripting (XSS)
+### 4.4 Cross-site scripting (XSS)
 
 **Reflected XSS:** the script is sent in a link or request and the server reflects it back to the victim's browser.
 
@@ -605,7 +623,7 @@ https://site.example/page#theme=<img src=x onerror=alert(1)>
 
 Defenses: encode output so data is shown as text and never runs as code, validate input, use a Content Security Policy, and set cookies as HttpOnly.
 
-## 33. SQL injection
+### 4.5 SQL injection
 
 A normal login query:
 
@@ -639,7 +657,7 @@ cursor.execute("SELECT * FROM users WHERE username = %s", (user,))
 
 Add input validation and sanitization as extra layers.
 
-## 34. Threat modeling and PASTA
+### 4.6 Threat modeling and PASTA
 
 **Threat modeling** is finding assets, their weaknesses and how threats could reach them, ideally at every stage of building software.
 
@@ -680,7 +698,9 @@ An **attack tree** maps threats to an asset:
 6. Attack modeling (attack tree)
 7. Risk and impact analysis
 
-## 35. Quick reference
+---
+
+## Quick reference
 
 | Topic | Remember |
 |---|---|
