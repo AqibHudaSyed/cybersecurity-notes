@@ -4,36 +4,42 @@ My notes on operating systems, Linux and SQL: how an OS works, how Linux is buil
 
 ## Table of contents
 
-1. [Operating systems](#1-operating-systems)
-2. [How a computer boots](#2-how-a-computer-boots)
-3. [How the OS completes a task](#3-how-the-os-completes-a-task)
-4. [Virtual machines](#4-virtual-machines)
-5. [GUI vs CLI](#5-gui-vs-cli)
-6. [What Linux is](#6-what-linux-is)
-7. [Linux architecture](#7-linux-architecture)
-8. [Linux distributions](#8-linux-distributions)
-9. [Package managers](#9-package-managers)
-10. [The shell](#10-the-shell)
-11. [Linux file system and file paths](#11-linux-file-system-and-file-paths)
-12. [Navigate and read files](#12-navigate-and-read-files)
-13. [Filter with grep, pipe and find](#13-filter-with-grep-pipe-and-find)
-14. [Manage files and directories](#14-manage-files-and-directories)
-15. [File permissions](#15-file-permissions)
-16. [Change permissions with chmod](#16-change-permissions-with-chmod)
-17. [Manage users with sudo](#17-manage-users-with-sudo)
-18. [Get help in Linux](#18-get-help-in-linux)
-19. [Databases](#19-databases)
-20. [SQL basics](#20-sql-basics)
-21. [Filter with WHERE and LIKE](#21-filter-with-where-and-like)
-22. [Filter numbers and dates](#22-filter-numbers-and-dates)
-23. [AND, OR and NOT](#23-and-or-and-not)
-24. [Joins](#24-joins)
-25. [Aggregate functions](#25-aggregate-functions)
-26. [Quick reference](#26-quick-reference)
+- [Section 1: Introduction to operating systems](#section-1-introduction-to-operating-systems)
+  - [1.1 Operating systems](#11-operating-systems)
+  - [1.2 How a computer boots](#12-how-a-computer-boots)
+  - [1.3 How the OS completes a task](#13-how-the-os-completes-a-task)
+  - [1.4 Virtual machines](#14-virtual-machines)
+  - [1.5 GUI vs CLI](#15-gui-vs-cli)
+- [Section 2: The Linux operating system](#section-2-the-linux-operating-system)
+  - [2.1 What Linux is](#21-what-linux-is)
+  - [2.2 Linux architecture](#22-linux-architecture)
+  - [2.3 Linux distributions](#23-linux-distributions)
+  - [2.4 Package managers](#24-package-managers)
+  - [2.5 The shell](#25-the-shell)
+- [Section 3: Linux commands in the Bash shell](#section-3-linux-commands-in-the-bash-shell)
+  - [3.1 Linux file system and file paths](#31-linux-file-system-and-file-paths)
+  - [3.2 Navigate and read files](#32-navigate-and-read-files)
+  - [3.3 Filter with grep, pipe and find](#33-filter-with-grep-pipe-and-find)
+  - [3.4 Manage files and directories](#34-manage-files-and-directories)
+  - [3.5 File permissions](#35-file-permissions)
+  - [3.6 Change permissions with chmod](#36-change-permissions-with-chmod)
+  - [3.7 Manage users with sudo](#37-manage-users-with-sudo)
+  - [3.8 Get help in Linux](#38-get-help-in-linux)
+- [Section 4: Databases and SQL](#section-4-databases-and-sql)
+  - [4.1 Databases](#41-databases)
+  - [4.2 SQL basics](#42-sql-basics)
+  - [4.3 Filter with WHERE and LIKE](#43-filter-with-where-and-like)
+  - [4.4 Filter numbers and dates](#44-filter-numbers-and-dates)
+  - [4.5 AND, OR and NOT](#45-and-or-and-not)
+  - [4.6 Joins](#46-joins)
+  - [4.7 Aggregate functions](#47-aggregate-functions)
+- [Quick reference](#quick-reference)
 
 ---
 
-## 1. Operating systems
+# Section 1: Introduction to operating systems
+
+### 1.1 Operating systems
 
 An **operating system (OS)** sits between the hardware and the user. It runs many programs at once, talks to devices like printers and keyboards, and turns what I do into instructions the hardware can run. Behind the scenes it also manages the CPU, memory, storage and running processes.
 
@@ -57,7 +63,7 @@ Where to check known OS vulnerabilities:
 - Ubuntu CVE (Common Vulnerabilities and Exposures) reports
 - Google Cloud Security Bulletin
 
-## 2. How a computer boots
+### 1.2 How a computer boots
 
 ```
 Power on → BIOS or UEFI → Bootloader → Operating system
@@ -69,7 +75,7 @@ Power on → BIOS or UEFI → Bootloader → Operating system
 
 Security point: antivirus often does not scan the BIOS, so the boot process can be a target for malware.
 
-## 3. How the OS completes a task
+### 1.3 How the OS completes a task
 
 ```
 User → Application → OS → Hardware → (result goes back the same way)
@@ -81,7 +87,7 @@ The OS also **allocates resources** (CPU, memory, storage, input/output) between
 
 Knowing this flow helps me trace back where a security event happened.
 
-## 4. Virtual machines
+### 1.4 Virtual machines
 
 A **virtual machine (VM)** is a computer made in software. It has a virtual CPU, memory and storage, and its own OS. One physical machine can run many VMs.
 
@@ -94,7 +100,7 @@ A **virtual machine (VM)** is a computer made in software. It has a virtual CPU,
 - **KVM** (Kernel-based Virtual Machine) is an open-source hypervisor built into the Linux kernel.
 - Malware can sometimes escape a VM, so I never fully trust a virtual environment.
 
-## 5. GUI vs CLI
+### 1.5 GUI vs CLI
 
 | | GUI (Graphical User Interface) | CLI (Command-Line Interface) |
 | --- | --- | --- |
@@ -104,13 +110,17 @@ A **virtual machine (VM)** is a computer made in software. It has a virtual CPU,
 
 The history file helps me check that I ran every step of a playbook correctly, and can show what an attacker did on a system.
 
-## 6. What Linux is
+---
+
+# Section 2: The Linux operating system
+
+### 2.1 What Linux is
 
 **Linux** is an open-source OS. Linus Torvalds wrote the Linux kernel in the early 1990s, and Richard Stallman's GNU project gave the free tools around it. Linux is shared under the GNU General Public License (GPL), so anyone can use, change and share it. There are more than 600 Linux distributions.
 
 As an analyst I use Linux to read logs, check access and permissions, and run security-focused distributions for forensics and pen testing.
 
-## 7. Linux architecture
+### 2.2 Linux architecture
 
 ```
 User → Applications → Shell → FHS → Kernel → Hardware
@@ -130,7 +140,7 @@ User → Applications → Shell → FHS → Kernel → Hardware
 | Peripheral (can be added or removed) | Monitor, printer, keyboard, mouse |
 | Internal (needed to run) | CPU, RAM (short-term memory), hard drive (long-term storage) |
 
-## 8. Linux distributions
+### 2.3 Linux distributions
 
 A **distribution (distro)** is a version of Linux: the kernel plus tools, a package manager and an installer.
 
@@ -162,7 +172,7 @@ Common tools in Kali:
 - **Pen test:** a planned, simulated attack to find weaknesses.
 - **Digital forensics:** collecting and analyzing data to find out what happened after an attack.
 
-## 9. Package managers
+### 2.4 Package managers
 
 A **package** is software (plus the files it depends on) that installs an application. A **package manager** installs, updates and removes packages. I always prefer the latest version because it has the newest security fixes.
 
@@ -171,7 +181,7 @@ A **package** is software (plus the files it depends on) that installs an applic
 | Debian | dpkg | .deb | APT (Advanced Package Tool) |
 | Red Hat | RPM (Red Hat Package Manager) | .rpm | YUM (newer systems use DNF) |
 
-## 10. The shell
+### 2.5 The shell
 
 The shell reads my commands and sends them to the kernel. Common shells: bash, csh, ksh, tcsh and zsh. **Bash** is the default on most distros and the most used in security. A normal user's prompt is `$` (zsh uses `%`) and the root user's prompt is `#`.
 
@@ -187,7 +197,11 @@ Every command can produce three things:
 echo hello      # prints: hello
 ```
 
-## 11. Linux file system and file paths
+---
+
+# Section 3: Linux commands in the Bash shell
+
+### 3.1 Linux file system and file paths
 
 Everything starts from the root directory `/`.
 
@@ -210,7 +224,7 @@ Everything starts from the root directory `/`.
 - Commands, options and file names are case-sensitive.
 - An **argument** is the extra information a command needs (like a file name). An **option** changes how a command behaves and usually starts with `-`.
 
-## 12. Navigate and read files
+### 3.2 Navigate and read files
 
 | Command | What it does |
 | --- | --- |
@@ -223,7 +237,7 @@ Everything starts from the root directory `/`.
 | `tail file` | Last 10 lines, handy for the newest log entries |
 | `less file` | One page at a time (Space = next page, b = back, q = quit) |
 
-## 13. Filter with grep, pipe and find
+### 3.3 Filter with grep, pipe and find
 
 ```bash
 grep error time_logs.txt                       # lines in the file that contain "error"
@@ -238,7 +252,7 @@ find /home/analyst/projects -mmin -60          # changed in the last 60 minutes
 - The pipe `|` sends one command's output into the next command.
 - `find` searches for **files and directories** by name, size or time. `*` matches any characters.
 
-## 14. Manage files and directories
+### 3.4 Manage files and directories
 
 | Command | What it does |
 | --- | --- |
@@ -257,7 +271,7 @@ echo "updated" >> notes.txt       # >> adds to the end
 
 Both `>` and `>>` create the file if it does not exist.
 
-## 15. File permissions
+### 3.5 File permissions
 
 | Permission | On a file | On a directory |
 | --- | --- | --- |
@@ -283,7 +297,7 @@ Permissions are set for three owner types: **user** (the owner), **group** and *
 
 A file that user, group and other can all write to is **world-writable**, and that is a big risk.
 
-## 16. Change permissions with chmod
+### 3.6 Change permissions with chmod
 
 | Part | Meaning |
 | --- | --- |
@@ -300,7 +314,7 @@ chmod 640 file.txt              # number form: r=4, w=2, x=1 → rw-r-----
 
 No spaces after the commas. The **principle of least privilege** means giving only the access a person needs for their job.
 
-## 17. Manage users with sudo
+### 3.7 Manage users with sudo
 
 The **root user** can do anything on the system. Working as root is risky:
 
@@ -323,7 +337,7 @@ The **root user** can do anything on the system. Working as root is risky:
 
 Authentication checks **who** a user is. Authorization decides **what** they can access.
 
-## 18. Get help in Linux
+### 3.8 Get help in Linux
 
 | Command | Use |
 | --- | --- |
@@ -334,7 +348,11 @@ Authentication checks **who** a user is. Authorization decides **what** they can
 
 The Unix & Linux Stack Exchange is a good place for community answers.
 
-## 19. Databases
+---
+
+# Section 4: Databases and SQL
+
+### 4.1 Databases
 
 A **relational database** stores data in tables that link to each other. Columns are fields, rows are records. Many people can use it at the same time and it handles far more data than a spreadsheet.
 
@@ -345,7 +363,7 @@ A **relational database** stores data in tables that link to each other. Columns
 | Per table | Only one | Many |
 | Job | Identify a row | Link two tables |
 
-## 20. SQL basics
+### 4.2 SQL basics
 
 **SQL** (Structured Query Language) is the language for asking a database for data. A **query** is one such request. Logs often live in databases, and one query can search millions of rows in seconds.
 
@@ -369,7 +387,7 @@ ORDER BY city DESC;
 | Join data | No | Yes |
 | Best for | Text files and logs | Structured data |
 
-## 21. Filter with WHERE and LIKE
+### 4.3 Filter with WHERE and LIKE
 
 ```sql
 SELECT *
@@ -388,7 +406,7 @@ WHERE office LIKE 'East%';
 
 Use `LIKE` (not `=`) with wildcards.
 
-## 22. Filter numbers and dates
+### 4.4 Filter numbers and dates
 
 | Operator | Meaning |
 | --- | --- |
@@ -410,7 +428,7 @@ WHERE hiredate BETWEEN '2002-01-01' AND '2003-01-01';
 
 Text, dates and times go in quotes. Numbers do not.
 
-## 23. AND, OR and NOT
+### 4.5 AND, OR and NOT
 
 | Operator | Returns rows where |
 | --- | --- |
@@ -435,7 +453,7 @@ WHERE NOT country = 'Canada' AND NOT country = 'USA';
 - With `OR` on one column, write the full condition both times.
 - `NOT` goes right after `WHERE`.
 
-## 24. Joins
+### 4.6 Joins
 
 ```sql
 SELECT username, office, operating_system
@@ -454,7 +472,7 @@ INNER JOIN machines ON employees.employee_id = machines.employee_id;
 - Missing values show as `NULL`.
 - MySQL and MariaDB do not support `FULL OUTER JOIN` directly; combine a LEFT and a RIGHT join with `UNION`.
 
-## 25. Aggregate functions
+### 4.7 Aggregate functions
 
 ```sql
 SELECT COUNT(firstname)
@@ -468,7 +486,9 @@ WHERE country = 'USA';
 | `AVG` | Average of a number column |
 | `SUM` | Total of a number column |
 
-## 26. Quick reference
+---
+
+## Quick reference
 
 | Task | Linux | SQL |
 | --- | --- | --- |
