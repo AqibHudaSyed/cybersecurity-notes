@@ -2,28 +2,34 @@
 
 My personal notes on core cybersecurity concepts, written in simple English.
 
-## Contents
+## Table of contents
 
-1. [Core ideas](#1-core-ideas)
-2. [Threats and the people behind them](#2-threats-and-the-people-behind-them)
-3. [Common attacks](#3-common-attacks)
-4. [Why people fall for social engineering](#4-why-people-fall-for-social-engineering)
-5. [Security domains](#5-security-domains)
-6. [Frameworks, controls and compliance](#6-frameworks-controls-and-compliance)
-7. [Laws and regulations to know](#7-laws-and-regulations-to-know)
-8. [Ethics and the "hack back" question](#8-ethics-and-the-hack-back-question)
-9. [Tools a security analyst uses](#9-tools-a-security-analyst-uses)
-10. [Handling digital evidence](#10-handling-digital-evidence)
-11. [Things that are easy to mix up](#11-things-that-are-easy-to-mix-up)
-12. [Quick reference](#12-quick-reference)
+- [Section 1: Introduction to cybersecurity](#section-1-introduction-to-cybersecurity)
+  - [1.1 Core ideas](#11-core-ideas)
+- [Section 2: Threats, attacks and security domains](#section-2-threats-attacks-and-security-domains)
+  - [2.1 Threats and the people behind them](#21-threats-and-the-people-behind-them)
+  - [2.2 Common attacks](#22-common-attacks)
+  - [2.3 Why people fall for social engineering](#23-why-people-fall-for-social-engineering)
+  - [2.4 Security domains](#24-security-domains)
+- [Section 3: Frameworks, laws and ethics](#section-3-frameworks-laws-and-ethics)
+  - [3.1 Frameworks, controls and compliance](#31-frameworks-controls-and-compliance)
+  - [3.2 Laws and regulations to know](#32-laws-and-regulations-to-know)
+  - [3.3 Ethics and the "hack back" question](#33-ethics-and-the-hack-back-question)
+- [Section 4: Tools of the trade](#section-4-tools-of-the-trade)
+  - [4.1 Tools a security analyst uses](#41-tools-a-security-analyst-uses)
+  - [4.2 Handling digital evidence](#42-handling-digital-evidence)
+- [Things that are easy to mix up](#things-that-are-easy-to-mix-up)
+- [Quick reference](#quick-reference)
 
 ---
 
-## 1. Core ideas
+# Section 1: Introduction to cybersecurity
+
+### 1.1 Core ideas
 
 **Cybersecurity** is about keeping information safe so that the right people can use it, it stays accurate, and it is there when needed. It covers more than computers: networks, devices, data and people all need protecting.
 
-### The CIA triad
+#### The CIA triad
 
 | Letter | Idea | Question to ask | It breaks when... |
 | --- | --- | --- | --- |
@@ -33,14 +39,14 @@ My personal notes on core cybersecurity concepts, written in simple English.
 
 Almost every security decision maps back to one of these three.
 
-### Personal data
+#### Personal data
 
 - **PII** – any detail that can point to a specific person: name, date of birth, phone number, email, home or IP address.
 - **Sensitive PII** – PII that causes serious harm if leaked, so it gets stricter handling: ID numbers (e.g. Aadhaar, SSN), card numbers, bank details, medical records, biometric data like face scans.
 - All sensitive PII is PII, but not the other way round.
 - **Identity theft** – stealing someone's personal details to pretend to be them, usually for money.
 
-### A few more terms
+#### A few more terms
 
 - **Asset** – anything an organization values: data, servers, laptops, even its reputation.
 - **Security posture** – how ready an organization is to defend its important assets and adapt when things change.
@@ -49,7 +55,7 @@ Almost every security decision maps back to one of these three.
 - **The cloud** – a network of servers that keeps data and resources in remote data centres, reached over the internet. Securing it is one of the fastest-growing areas of the field.
 - A stronger security posture means lower overall risk, and staying compliant keeps an organization clear of fines and many breaches.
 
-### What a junior security analyst does
+#### What a junior security analyst does
 
 1. Watches systems and networks for anything suspicious
 2. Sets up and maintains protective tools (firewalls, antivirus, updates)
@@ -69,7 +75,7 @@ Useful skills come in two kinds:
 
 Other useful skills: teamwork, analysing complex situations, and digital forensics (finding and preserving evidence on computers and networks).
 
-### Why businesses invest in security
+#### Why businesses invest in security
 
 - Stops attacks from both outside and inside
 - Keeps them on the right side of the law (and away from fines)
@@ -79,14 +85,16 @@ Other useful skills: teamwork, analysing complex situations, and digital forensi
 
 ---
 
-## 2. Threats and the people behind them
+# Section 2: Threats, attacks and security domains
+
+### 2.1 Threats and the people behind them
 
 - **Threat** – anything that could damage an asset. It can be an event (phishing email, power cut, fire), not just a person.
 - **Threat actor** – the person or group creating the risk.
 - **External threat** – someone outside the organization trying to get into its data, networks or devices.
 - **Insider** – someone with inside access: current staff, ex-staff, contractors, vendors, partners. Ex-employees and vendors count too. Insider threats are not always deliberate: clicking a bad link by mistake is accidental, while snooping through data without permission is intentional.
 
-### Types of threat actors
+#### Types of threat actors
 
 | Type | Who they are | What they usually want |
 | --- | --- | --- |
@@ -94,7 +102,7 @@ Other useful skills: teamwork, analysing complex situations, and digital forensi
 | Insider threat | People misusing access they legitimately have | Sabotage, spying, leaking or selling data |
 | Hacktivist | Hackers driven by a political or social cause | Publicity, protest, propaganda |
 
-### Hackers by permission
+#### Hackers by permission
 
 | Category | Also called | Behaviour |
 | --- | --- | --- |
@@ -106,7 +114,7 @@ Others worth knowing: beginners using ready-made tools and scripts, hackers-for-
 
 Threat actors are defined by bad intent; hackers are defined by their skills and reasons.
 
-### Some attacks that shaped the field
+#### Some attacks that shaped the field
 
 | Year | Attack | Why it matters |
 | --- | --- | --- |
@@ -117,11 +125,9 @@ Threat actors are defined by bad intent; hackers are defined by their skills and
 
 Lesson from all four: technology changes, but unpatched systems and human trust keep getting exploited.
 
----
+### 2.2 Common attacks
 
-## 3. Common attacks
-
-### Phishing family
+#### Phishing family
 
 Phishing means tricking someone through a message (email, text, call) into handing over information or running something harmful.
 
@@ -135,7 +141,7 @@ Phishing means tricking someone through a message (email, text, call) into handi
 
 Memory hook: **V**ishing = **v**oice, **S**mishing = **S**MS, **Wh**aling = **wh**ale.
 
-### Malware
+#### Malware
 
 Malicious software, usually aimed at money or intelligence.
 
@@ -146,7 +152,7 @@ Malicious software, usually aimed at money or intelligence.
 | Ransomware | Locks (encrypts) data and demands payment |
 | Spyware | Quietly collects personal data (messages, location, recordings) |
 
-### Social engineering in the real world
+#### Social engineering in the real world
 
 | Tactic | What happens |
 | --- | --- |
@@ -155,7 +161,7 @@ Malicious software, usually aimed at money or intelligence.
 | USB baiting | Infected USB drives are left lying around for someone to plug in |
 | Physical impersonation | Attacker poses as staff, a courier or a vendor to get into a building |
 
-### Other attack categories
+#### Other attack categories
 
 | Category | Examples |
 | --- | --- |
@@ -165,9 +171,7 @@ Malicious software, usually aimed at money or intelligence.
 | Cryptographic attacks | Birthday, collision and downgrade attacks on secure communication |
 | Adversarial AI | Using or manipulating AI/ML to make attacks faster and harder to detect |
 
----
-
-## 4. Why people fall for social engineering
+### 2.3 Why people fall for social engineering
 
 Attackers exploit normal human instincts. Seven common levers:
 
@@ -183,9 +187,7 @@ Attackers exploit normal human instincts. Seven common levers:
 
 Familiarity is a shortcut connection made quickly; trust is built over time.
 
----
-
-## 5. Security domains
+### 2.4 Security domains
 
 The (ISC)² CISSP body of knowledge groups security work into eight domains. A handy way to see where any task fits:
 
@@ -217,7 +219,9 @@ Memory hook: **on the wire = network, on a person = risk, in your hand = asset, 
 
 ---
 
-## 6. Frameworks, controls and compliance
+# Section 3: Frameworks, laws and ethics
+
+### 3.1 Frameworks, controls and compliance
 
 A **security lifecycle** is the ever-changing set of policies and standards an organization uses to manage risk and stay compliant. Frameworks give it structure.
 
@@ -227,11 +231,11 @@ Think of a hospital protecting patient records:
 - **Controls** – the actual safeguards: logins, encryption, firewalls, training.
 - **Compliance** – proving you follow internal rules and external laws (e.g. HIPAA).
 
-### Why frameworks exist
+#### Why frameworks exist
 
 Protect personal data, protect financial data, find weak spots, manage risk, and keep security aligned with what the business is trying to do.
 
-### The four building blocks of a framework
+#### The four building blocks of a framework
 
 1. Decide and document the security goals
 2. Set guidelines to reach those goals
@@ -242,7 +246,7 @@ Hospital version: goal – no patient record leaks; guideline – only treating 
 
 Tip: the *reasons* for frameworks (protect PII, manage risk...) and the *building blocks* (goals, guidelines, processes, monitoring) are two separate lists. Do not mix them.
 
-### NIST Cybersecurity Framework
+#### NIST Cybersecurity Framework
 
 A voluntary framework from the US National Institute of Standards and Technology, used worldwide. Its core functions:
 
@@ -258,14 +262,12 @@ Version 2.0 (2024) adds a sixth function, **Govern**. NIST also publishes the Ri
 
 **Unhappy insiders:** disgruntled employees are among the most dangerous threats because they already have access. Give staff only the access their job needs (least privilege).
 
-### Governance vs architecture
+#### Governance vs architecture
 
 - **Governance** – the direction from the top: policies, roles, decisions (e.g. mandatory yearly security training).
 - **Architecture** – the technical design: how tools like firewalls, SIEM, IDS and backups fit together.
 
----
-
-## 7. Laws and regulations to know
+### 3.2 Laws and regulations to know
 
 | Name | Applies to | Key point |
 | --- | --- | --- |
@@ -298,13 +300,11 @@ Also worth reading about: the Gramm-Leach-Bliley Act and the Sarbanes-Oxley Act.
 
 **PHI** is any information about a person's physical or mental health, treatment or payment for care. A leak can lead to identity theft and insurance fraud.
 
----
-
-## 8. Ethics and the "hack back" question
+### 3.3 Ethics and the "hack back" question
 
 Security professionals see private data every day, so ethics matter: stay unbiased, keep data private, follow the law, be honest and rely on evidence.
 
-### Can you attack the attacker?
+#### Can you attack the attacker?
 
 | Where | Position |
 | --- | --- |
@@ -313,7 +313,7 @@ Security professionals see private data every day, so ethics matter: stay unbias
 
 In practice organizations do not hack back: it is legally risky, can escalate, and could even trigger an international incident if the attacker is state-backed. The Tallinn Manual covers this in depth.
 
-### Guiding principles
+#### Guiding principles
 
 1. **Confidentiality** – respect privacy; only authorised access.
 2. **Privacy protection** – guard personal and sensitive data from misuse.
@@ -325,7 +325,9 @@ Example: if patient data is exposed, telling the patients is both a legal and an
 
 ---
 
-## 9. Tools a security analyst uses
+# Section 4: Tools of the trade
+
+### 4.1 Tools a security analyst uses
 
 | Tool | What it does | Example |
 | --- | --- | --- |
@@ -336,7 +338,7 @@ Example: if patient data is exposed, telling the patients is both a legal and an
 | Packet sniffer / protocol analyser | Captures and inspects network traffic | tcpdump (CLI), Wireshark (GUI) |
 | Playbook | Step-by-step checklist used before, during and after an incident (also for audits and access reviews) | What to do when a phishing email is reported |
 
-### Scripting and data
+#### Scripting and data
 
 | Skill | What it is | Why it helps |
 | --- | --- | --- |
@@ -346,11 +348,11 @@ Example: if patient data is exposed, telling the patients is both a legal and an
 
 A **database** is an organized store of data; a **data point** is a single piece of it (e.g. one login timestamp).
 
-### SIEM hosting
+#### SIEM hosting
 
 A SIEM shows its data on dashboards and cuts down how much raw log data an analyst has to read. It can run **on-premise** (on the organization's own servers) or in the **cloud**. Cloud-hosted versions are easier to set up and maintain, so smaller or less experienced teams often pick them.
 
-### Other useful concepts
+#### Other useful concepts
 
 | Concept | In short |
 | --- | --- |
@@ -362,7 +364,7 @@ A SIEM shows its data on dashboards and cuts down how much raw log data an analy
 | OWASP Top 10 | A regularly updated list of the most serious web application risks |
 | Penetration testing | A permitted, simulated attack used to find weaknesses before real attackers do |
 
-### Encryption vs encoding
+#### Encryption vs encoding
 
 **Encryption** turns readable data (plaintext) into scrambled data (ciphertext) so only someone with the key can read it. Its job is confidentiality.
 
@@ -372,9 +374,7 @@ A SIEM shows its data on dashboards and cuts down how much raw log data an analy
 | Needs a key to reverse | Uses a public method anyone can reverse (e.g. Base64) |
 | A security control | Not a security control |
 
----
-
-## 10. Handling digital evidence
+### 4.2 Handling digital evidence
 
 Digital evidence is fragile. Handle it carelessly and it can be lost or become useless in court.
 
@@ -397,7 +397,7 @@ Two procedures guide this work:
 
 ---
 
-## 11. Things that are easy to mix up
+## Things that are easy to mix up
 
 | These two... | ...differ like this |
 | --- | --- |
@@ -419,7 +419,7 @@ Two procedures guide this work:
 
 ---
 
-## 12. Quick reference
+## Quick reference
 
 | Term | My one-line version |
 | --- | --- |
