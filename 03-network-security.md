@@ -4,35 +4,41 @@ Notes on how networks are built, how data moves across them, how attackers abuse
 
 ## Table of contents
 
-1. [Network basics](#1-network-basics)
-2. [Network devices](#2-network-devices)
-3. [Cloud networks](#3-cloud-networks)
-4. [Data packets](#4-data-packets)
-5. [The TCP/IP model](#5-the-tcpip-model)
-6. [The OSI model](#6-the-osi-model)
-7. [IP and MAC addresses](#7-ip-and-mac-addresses)
-8. [Network protocols and ports](#8-network-protocols-and-ports)
-9. [Wireless security](#9-wireless-security)
-10. [Firewalls](#10-firewalls)
-11. [VPNs](#11-vpns)
-12. [Security zones and subnetting](#12-security-zones-and-subnetting)
-13. [Proxy servers](#13-proxy-servers)
-14. [Why network attacks matter](#14-why-network-attacks-matter)
-15. [DoS and DDoS attacks](#15-dos-and-ddos-attacks)
-16. [Reading packet captures](#16-reading-packet-captures)
-17. [Packet sniffing](#17-packet-sniffing)
-18. [IP spoofing attacks](#18-ip-spoofing-attacks)
-19. [Security hardening](#19-security-hardening)
-20. [OS hardening and brute force attacks](#20-os-hardening-and-brute-force-attacks)
-21. [Network hardening](#21-network-hardening)
-22. [Network security tools](#22-network-security-tools)
-23. [Cloud hardening](#23-cloud-hardening)
-24. [Quick comparisons](#24-quick-comparisons)
-25. [Abbreviations](#25-abbreviations)
+- [Section 1: Network architecture](#section-1-network-architecture)
+  - [1.1 Network basics](#11-network-basics)
+  - [1.2 Network devices](#12-network-devices)
+  - [1.3 Cloud networks](#13-cloud-networks)
+  - [1.4 Data packets](#14-data-packets)
+  - [1.5 The TCP/IP model](#15-the-tcpip-model)
+  - [1.6 The OSI model](#16-the-osi-model)
+  - [1.7 IP and MAC addresses](#17-ip-and-mac-addresses)
+- [Section 2: Network protocols and security](#section-2-network-protocols-and-security)
+  - [2.1 Network protocols and ports](#21-network-protocols-and-ports)
+  - [2.2 Wireless security](#22-wireless-security)
+  - [2.3 Firewalls](#23-firewalls)
+  - [2.4 VPNs](#24-vpns)
+  - [2.5 Security zones and subnetting](#25-security-zones-and-subnetting)
+  - [2.6 Proxy servers](#26-proxy-servers)
+- [Section 3: Network attacks](#section-3-network-attacks)
+  - [3.1 Why network attacks matter](#31-why-network-attacks-matter)
+  - [3.2 DoS and DDoS attacks](#32-dos-and-ddos-attacks)
+  - [3.3 Reading packet captures](#33-reading-packet-captures)
+  - [3.4 Packet sniffing](#34-packet-sniffing)
+  - [3.5 IP spoofing attacks](#35-ip-spoofing-attacks)
+- [Section 4: Security hardening](#section-4-security-hardening)
+  - [4.1 Security hardening](#41-security-hardening)
+  - [4.2 OS hardening and brute force attacks](#42-os-hardening-and-brute-force-attacks)
+  - [4.3 Network hardening](#43-network-hardening)
+  - [4.4 Network security tools](#44-network-security-tools)
+  - [4.5 Cloud hardening](#45-cloud-hardening)
+- [Quick comparisons](#quick-comparisons)
+- [Abbreviations](#abbreviations)
 
 ---
 
-## 1. Network basics
+# Section 1: Network architecture
+
+### 1.1 Network basics
 
 - **Network:** a group of devices that are connected and can share data.
 - **LAN (Local Area Network):** a network in a small area, like a home, school or office.
@@ -40,7 +46,7 @@ Notes on how networks are built, how data moves across them, how attackers abuse
 - **Client-server model:** a client (laptop, phone) asks a server for a service, and the server provides it. Examples: DNS server, file server, mail server.
 - **Network diagram:** a map of the devices on a network and how they connect. Security teams use it to plan how to protect the network.
 
-## 2. Network devices
+### 1.2 Network devices
 
 | Device | What it does |
 |---|---|
@@ -54,7 +60,7 @@ Notes on how networks are built, how data moves across them, how attackers abuse
 
 In most homes, the modem, router, switch and Wi-Fi access point are one single box.
 
-## 3. Cloud networks
+### 1.3 Cloud networks
 
 - **Cloud computing:** using servers, apps and network services over the internet instead of owning the hardware.
 - **Cloud service provider (CSP):** a company that rents out cloud resources from its data centers.
@@ -74,7 +80,7 @@ In most homes, the modem, router, switch and Wi-Fi access point are one single b
 
 **Why companies use the cloud:** reliability (services stay available), lower cost (no hardware to buy and patch), and scalability (pay only for what you use).
 
-## 4. Data packets
+### 1.4 Data packets
 
 A **data packet** is a small piece of data sent across a network. It works like a letter in an envelope.
 
@@ -91,7 +97,7 @@ A **data packet** is a small piece of data sent across a network. It works like 
 
 Bandwidth = amount of data ÷ time in seconds. A sudden change in bandwidth or speed can be a sign of an attack.
 
-## 5. The TCP/IP model
+### 1.5 The TCP/IP model
 
 The TCP/IP model describes how data is organized and sent across a network in 4 layers.
 
@@ -106,7 +112,7 @@ The TCP/IP model describes how data is organized and sent across a network in 4 
 - **UDP:** sends data without building a connection. Faster, but with no delivery guarantee. Used for DNS queries and real-time streaming.
 - **Port:** a number that tells a device which service should receive the data (for example 80 for HTTP, 443 for HTTPS).
 
-## 6. The OSI model
+### 1.6 The OSI model
 
 The OSI model splits network communication into 7 layers. It is a common language for finding where a problem or attack happens.
 
@@ -122,7 +128,7 @@ The OSI model splits network communication into 7 layers. It is a common languag
 
 Router = layer 3. Switch = layer 2. Hub and cables = layer 1.
 
-## 7. IP and MAC addresses
+### 1.7 IP and MAC addresses
 
 - **IP address:** the address of a device's network interface.
 - **Public IP:** given by the ISP and unique on the internet. All devices in a home share one public IP.
@@ -149,7 +155,11 @@ Router = layer 3. Switch = layer 2. Hub and cables = layer 1.
 
 The IPv4 header has 13 fields and is 20–60 bytes long. A TCP packet is often called an IP packet; a UDP packet is called a datagram.
 
-## 8. Network protocols and ports
+---
+
+# Section 2: Network protocols and security
+
+### 2.1 Network protocols and ports
 
 A **network protocol** is a set of rules for how devices exchange data.
 
@@ -183,7 +193,7 @@ A **network protocol** is a set of rules for how devices exchange data.
 - DNS can be abused to send users to a fake site instead of the real one.
 - A port number is not a protocol. Port 80 only tells you HTTP is probably in use.
 
-## 9. Wireless security
+### 2.2 Wireless security
 
 Wi-Fi is based on the **IEEE 802.11** standards. **Bluetooth** is used for short-range connections to nearby devices.
 
@@ -197,7 +207,7 @@ Wi-Fi is based on the **IEEE 802.11** standards. **Bluetooth** is used for short
 - **Personal mode:** one shared passphrase. Good for homes.
 - **Enterprise mode:** individual access per user, managed centrally. Good for businesses.
 
-## 10. Firewalls
+### 2.3 Firewalls
 
 A **firewall** checks traffic going in and out and allows or blocks it based on rules. **Port filtering** allows only the ports that are needed.
 
@@ -212,7 +222,7 @@ A **firewall** checks traffic going in and out and allows or blocks it based on 
 
 Deep inspection of traffic for threats is the job of an NGFW. A stateful firewall mainly tracks connection state.
 
-## 11. VPNs
+### 2.4 VPNs
 
 A **VPN** creates an encrypted tunnel between a device and a VPN server, so data stays private on untrusted networks like public Wi-Fi.
 
@@ -232,7 +242,7 @@ A **VPN** creates an encrypted tunnel between a device and a VPN server, so data
 
 **SD-WAN (software-defined WAN)** securely connects users in many locations to apps and is often used together with VPNs.
 
-## 12. Security zones and subnetting
+### 2.5 Security zones and subnetting
 
 **Network segmentation** divides a network into parts, so a problem in one part does not spread to the rest.
 
@@ -249,7 +259,7 @@ A **VPN** creates an encrypted tunnel between a device and a VPN server, so data
 - **Subnetting:** splitting one network into smaller groups called subnets, using an IP address and a network mask.
 - **CIDR:** writing a range as `198.51.100.0/24` (here, the first 24 bits are the network part, giving 256 addresses). CIDR replaced the old classful (Class A–E) system and made better use of IPv4 addresses.
 
-## 13. Proxy servers
+### 2.6 Proxy servers
 
 A **proxy server** sits between clients and other servers and forwards requests. It hides internal addresses and can filter traffic.
 
@@ -259,7 +269,11 @@ A **proxy server** sits between clients and other servers and forwards requests.
 | Reverse proxy | Internet users coming in to an internal server |
 | Email proxy | Filters spam and phishing emails |
 
-## 14. Why network attacks matter
+---
+
+# Section 3: Network attacks
+
+### 3.1 Why network attacks matter
 
 Attackers may be driven by money, personal reasons, politics, anger at an employer or activism.
 
@@ -272,7 +286,7 @@ Attackers may be driven by money, personal reasons, politics, anger at an employ
 - **Interception attacks:** capturing traffic to steal data or change it in transit (for example, changing the account number in a bank transfer).
 - **Backdoor:** a hidden way around normal access controls. It may be left by developers for maintenance, or planted by an attacker to get back in later.
 
-## 15. DoS and DDoS attacks
+### 3.2 DoS and DDoS attacks
 
 - **DoS:** flooding a network or server so real users cannot use it.
 - **DDoS:** the same attack from many devices in many places, which makes it harder to stop.
@@ -292,7 +306,7 @@ Attackers may be driven by money, personal reasons, politics, anger at an employ
 
 **ICMP** is used by devices to report errors and status (for example, `ping` or "port unreachable").
 
-## 16. Reading packet captures
+### 3.3 Reading packet captures
 
 A **network protocol analyzer** (packet sniffer) captures traffic for investigation. Examples: tcpdump (command line) and Wireshark (graphical).
 
@@ -325,7 +339,7 @@ The client port changes for every new connection; this is normal. An `ICMP ... u
 
 **Uses:** setting a traffic baseline, finding malicious traffic, creating alerts, finding unauthorized devices, and troubleshooting performance. Attackers can use the same tools to capture usernames and passwords.
 
-## 17. Packet sniffing
+### 3.4 Packet sniffing
 
 | Type | What the attacker does |
 |---|---|
@@ -336,7 +350,7 @@ A network card normally accepts only packets for its own MAC address. In **promi
 
 **Protection:** use a VPN, use HTTPS sites, and avoid open public Wi-Fi.
 
-## 18. IP spoofing attacks
+### 3.5 IP spoofing attacks
 
 **IP spoofing** means faking the source IP of a packet to look like a trusted system.
 
@@ -348,7 +362,11 @@ A network card normally accepts only packets for its own MAC address. In **promi
 
 **Protection:** encrypt data in transit (TLS), configure firewalls to reject spoofed or unauthorized packets (for example, drop any packet from the internet whose source IP belongs to your own private network), and use NGFWs that spot unusual broadcast traffic. Use several layers of defense (defense in depth).
 
-## 19. Security hardening
+---
+
+# Section 4: Security hardening
+
+### 4.1 Security hardening
 
 **Security hardening** means reducing a system's vulnerabilities and attack surface (all the ways an attacker could get in).
 
@@ -358,7 +376,7 @@ Examples: install patches, keep a baseline configuration, remove unused software
 
 **Penetration testing:** an authorized, simulated attack to find weaknesses before real attackers do.
 
-## 20. OS hardening and brute force attacks
+### 4.2 OS hardening and brute force attacks
 
 The **operating system (OS)** sits between hardware and the user. One insecure OS can put the whole network at risk.
 
@@ -391,7 +409,7 @@ The **operating system (OS)** sits between hardware and the user. One insecure O
 
 Hashing is not encryption. It is one-way and cannot be reversed. It protects stored passwords; it does not stop live guessing.
 
-## 21. Network hardening
+### 4.3 Network hardening
 
 | How often | Task |
 |---|---|
@@ -406,7 +424,7 @@ Hashing is not encryption. It is one-way and cannot be reversed. It protects sto
 
 The restricted zone should be kept separate and use the strongest encryption.
 
-## 22. Network security tools
+### 4.4 Network security tools
 
 | Tool | Strength | Limit |
 |---|---|---|
@@ -424,7 +442,7 @@ The restricted zone should be kept separate and use the strongest encryption.
 
 **Full packet capture devices** record all network traffic and help investigate alerts. Analysts in a **SOC (Security Operations Center)** watch the SIEM dashboard and decide when to escalate. More layers mean more security but also more cost, so the level is chosen based on risk.
 
-## 23. Cloud hardening
+### 4.5 Cloud hardening
 
 | Concern | What to watch |
 |---|---|
@@ -449,7 +467,9 @@ The restricted zone should be kept separate and use the strongest encryption.
 
 Modern encryption depends on keeping the **key** secret, not the algorithm. Customers can bring their own keys, but then they must protect them.
 
-## 24. Quick comparisons
+---
+
+## Quick comparisons
 
 | Pair | First | Second |
 |---|---|---|
@@ -465,7 +485,9 @@ Modern encryption depends on keeping the **key** secret, not the algorithm. Cust
 | Passive vs active sniffing | Reads | Changes |
 | Hashing vs encryption | One-way | Reversible with a key |
 
-## 25. Abbreviations
+---
+
+## Abbreviations
 
 | Short | Full form |
 |---|---|
